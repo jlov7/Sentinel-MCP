@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
+import { reportTail } from "./report-tail.mjs";
 
 const checks = [
   { id: "lint", cmd: "npm run lint" },
@@ -61,8 +62,8 @@ for (const check of checks) {
     ok: run.status === 0,
     status: run.status,
     duration_ms: durationMs,
-    stdout_tail: (run.stdout || "").split("\n").slice(-12).join("\n"),
-    stderr_tail: (run.stderr || "").split("\n").slice(-12).join("\n"),
+    stdout_tail: reportTail(run.stdout),
+    stderr_tail: reportTail(run.stderr),
   });
 }
 
